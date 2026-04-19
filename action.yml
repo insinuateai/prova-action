@@ -1,0 +1,55 @@
+name: 'Prova Reasoning Verifier'
+description: >-
+  Formally verify AI reasoning chains. Gates CI on logical validity —
+  blocks INVALID reasoning from reaching production and emits a
+  tamper-evident certificate as proof.
+author: 'cobound'
+branding:
+  icon: 'check-circle'
+  color: 'green'
+
+inputs:
+  reasoning_chain:
+    description: 'The AI reasoning chain to verify (multi-step chain-of-thought text)'
+    required: true
+  api_key:
+    description: 'Your Prova API key — use ${{ secrets.PROVA_API_KEY }}'
+    required: true
+  source_url:
+    description: 'Optional URL of the source document or paper'
+    required: false
+    default: ''
+  domain:
+    description: 'Domain hint: medical | legal | financial | code | general'
+    required: false
+    default: ''
+  retain:
+    description: 'Store the original reasoning text in the certificate (true/false)'
+    required: false
+    default: 'true'
+  fail_on_invalid:
+    description: 'Fail the CI step when reasoning is INVALID (true/false)'
+    required: false
+    default: 'true'
+  post_pr_comment:
+    description: 'Post a certificate summary comment on pull requests (true/false)'
+    required: false
+    default: 'true'
+  github_token:
+    description: 'GitHub token for posting PR comments — use ${{ secrets.GITHUB_TOKEN }}'
+    required: false
+    default: ''
+
+outputs:
+  certificate_id:
+    description: 'The Prova certificate ID (e.g. PRV-2026-A3F2)'
+  verdict:
+    description: 'VALID or INVALID'
+  confidence_score:
+    description: 'Confidence score 0-100'
+  certificate_url:
+    description: 'Public URL of the full certificate'
+
+runs:
+  using: 'node20'
+  main: 'index.js'
